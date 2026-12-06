@@ -8,12 +8,11 @@ Soluções para os módulos de C++ da **42 São Paulo**, cobrindo a transição 
 
 ```
 .
-├── cpp00/       # Megaphone, Agenda Telefônica, Conta Bancária
-├── cpp01/       # Alocação de memória, Ponteiros para membros, Referências
-├── cpp02/       # Fixed-point, Forma Canônica Ortodoxa, Sobrecarga
-├── cpp03/       # Herança (ClapTrap, ScavTrap, FragTrap, DiamondTrap)
-├── cpp04/       # Polimorfismo de Subtipo, Classes Abstratas, Interfaces
-├── Makefile
+├── 04_cpp00/    # Megaphone, Agenda Telefônica, Conta Bancária
+├── 04_cpp01/    # Alocação de memória, Ponteiros para membros, Referências
+├── 04_cpp02/    # Fixed-point, Forma Canônica Ortodoxa, Sobrecarga
+├── 04_cpp03/    # Herança (ClapTrap, ScavTrap, FragTrap, DiamondTrap)
+├── 04_cpp04/    # Polimorfismo de Subtipo, Classes Abstratas, Interfaces
 └── README.md
 ```
 
@@ -22,20 +21,21 @@ Soluções para os módulos de C++ da **42 São Paulo**, cobrindo a transição 
 ## 📚 Módulos
 
 ### Módulo 00 — Introdução ao C++
-> Namespaces, Classes, Member Functions, I/O Streams
+> Namespaces, Classes, Member Functions, I/O Streams, Static, Const
 
-- Introdução à sintaxe básica do C++
-- Criação de uma agenda telefônica simples (`PhoneBook`)
-- Uso de `std::cin`, `std::cout` e manipulação de strings
+- `megaphone`: argumentos convertidos para maiúsculas
+- Agenda telefônica (`PhoneBook` + `Contact`) com até 8 contatos, sem alocação dinâmica, e tabela formatada com `<iomanip>`
+- Reconstrução de `Account.cpp` a partir do header e do log fornecidos (membros `static`)
 
 ---
 
 ### Módulo 01 — Memória e Referências
-> Alocação de memória, Referências, Ponteiros para membros
+> Alocação de memória, Referências, Ponteiros para membros, Switch
 
-- Diferença entre `new`/`delete` e `malloc`/`free`
-- Uso de referências no lugar de ponteiros
-- Ponteiros para funções membro e o comando `switch`
+- Stack × heap com `new`/`delete` e `new[]`/`delete[]` (Zombie, zombieHorde)
+- Referências × ponteiros (`HumanA` com referência, `HumanB` com ponteiro)
+- Leitura e escrita de arquivos com `std::ifstream`/`std::ofstream` (substituição sem `std::string::replace`)
+- Ponteiros para funções membro (Harl) e o comando `switch` (harlFilter)
 
 ---
 
@@ -47,8 +47,9 @@ Soluções para os módulos de C++ da **42 São Paulo**, cobrindo a transição 
   - Construtor de cópia
   - Operador de atribuição
   - Destrutor
-- Sobrecarga de operadores
-- Representação de números em ponto fixo
+- Sobrecarga de operadores (comparação, aritméticos, incremento/decremento e `<<`)
+- Representação de números em ponto fixo (8 bits fracionários)
+- BSP: teste de ponto dentro de um triângulo usando a classe `Fixed`
 
 ---
 
@@ -75,7 +76,7 @@ Soluções para os módulos de C++ da **42 São Paulo**, cobrindo a transição 
 Cada exercício possui seu próprio `Makefile`. Para compilar:
 
 ```bash
-cd cpp0X/exXX
+cd 04_cpp0X/exXX
 make
 ./nome_do_executavel
 ```
@@ -91,5 +92,6 @@ Flags padrão utilizadas:
 ## ⚖️ Regras Gerais
 
 - Compilação estritamente em **C++98**
-- Uso da **STL proibido** até módulos avançados (exceto `std::string` e streams)
-- Código segue as normas de boas práticas da **42**
+- Proibidos: `*printf()`, `*alloc()`, `free()`, `using namespace` e `friend`
+- Contêineres e algoritmos da **STL** só a partir dos módulos 08 e 09 (`std::string` e streams são permitidos)
+- Do módulo 02 em diante, todas as classes na **Forma Canônica Ortodoxa**
